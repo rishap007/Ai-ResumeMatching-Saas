@@ -1,0 +1,38 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Job Match - Development",
+      "Group": "Development",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "jobmatch_dev",
+      "Username": "jobmatch",
+      "Password": "jobmatch123",
+      "SSLMode": "prefer",
+      "SSLCompression": 0,
+      "Timeout": 10,
+      "UseSSHTunnel": 0,
+      "TunnelHost": "",
+      "TunnelPort": "22",
+      "TunnelUsername": "",
+      "TunnelAuthentication": 0
+    },
+    "2": {
+      "Name": "Job Match - Test Database",
+      "Group": "Development", 
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "jobmatch_test",
+      "Username": "jobmatch",
+      "Password": "jobmatch123",
+      "SSLMode": "prefer",
+      "SSLCompression": 0,
+      "Timeout": 10,
+      "UseSSHTunnel": 0,
+      "TunnelHost": "",
+      "TunnelPort": "22",
+      "TunnelUsername": "",
+      "TunnelAuthentication": 0
+    }
+  }
+}

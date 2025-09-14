@@ -1,0 +1,231 @@
+{
+  "rabbit_version": "3.12.0",
+  "rabbitmq_version": "3.12.0",
+  "product_name": "RabbitMQ",
+  "product_version": "3.12.0",
+  "vhosts": [
+    {
+      "name": "jobmatch"
+    }
+  ],
+  "users": [
+    {
+      "name": "jobmatch",
+      "password_hash": "jobmatch123",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": "administrator"
+    }
+  ],
+  "permissions": [
+    {
+      "user": "jobmatch",
+      "vhost": "jobmatch",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    }
+  ],
+  "exchanges": [
+    {
+      "name": "jobmatch.direct",
+      "vhost": "jobmatch",
+      "type": "direct",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "jobmatch.topic",
+      "vhost": "jobmatch",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "jobmatch.dlx",
+      "vhost": "jobmatch",
+      "type": "direct",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    }
+  ],
+  "queues": [
+    {
+      "name": "resume.parsing",
+      "vhost": "jobmatch",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-message-ttl": 3600000,
+        "x-dead-letter-exchange": "jobmatch.dlx",
+        "x-dead-letter-routing-key": "resume.parsing.dlq"
+      }
+    },
+    {
+      "name": "resume.parsing.dlq",
+      "vhost": "jobmatch",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "embedding.generation",
+      "vhost": "jobmatch",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-message-ttl": 3600000,
+        "x-dead-letter-exchange": "jobmatch.dlx",
+        "x-dead-letter-routing-key": "embedding.generation.dlq"
+      }
+    },
+    {
+      "name": "embedding.generation.dlq",
+      "vhost": "jobmatch",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "job.matching",
+      "vhost": "jobmatch",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-message-ttl": 1800000,
+        "x-dead-letter-exchange": "jobmatch.dlx",
+        "x-dead-letter-routing-key": "job.matching.dlq"
+      }
+    },
+    {
+      "name": "job.matching.dlq",
+      "vhost": "jobmatch",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "auto.apply",
+      "vhost": "jobmatch",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-message-ttl": 3600000,
+        "x-dead-letter-exchange": "jobmatch.dlx",
+        "x-dead-letter-routing-key": "auto.apply.dlq"
+      }
+    },
+    {
+      "name": "auto.apply.dlq",
+      "vhost": "jobmatch",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "email.notifications",
+      "vhost": "jobmatch",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-message-ttl": 1800000,
+        "x-dead-letter-exchange": "jobmatch.dlx",
+        "x-dead-letter-routing-key": "email.notifications.dlq"
+      }
+    },
+    {
+      "name": "email.notifications.dlq",
+      "vhost": "jobmatch",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    }
+  ],
+  "bindings": [
+    {
+      "source": "jobmatch.direct",
+      "vhost": "jobmatch",
+      "destination": "resume.parsing",
+      "destination_type": "queue",
+      "routing_key": "resume.parsing",
+      "arguments": {}
+    },
+    {
+      "source": "jobmatch.direct",
+      "vhost": "jobmatch",
+      "destination": "embedding.generation",
+      "destination_type": "queue",
+      "routing_key": "embedding.generation",
+      "arguments": {}
+    },
+    {
+      "source": "jobmatch.direct",
+      "vhost": "jobmatch",
+      "destination": "job.matching",
+      "destination_type": "queue",
+      "routing_key": "job.matching",
+      "arguments": {}
+    },
+    {
+      "source": "jobmatch.direct",
+      "vhost": "jobmatch",
+      "destination": "auto.apply",
+      "destination_type": "queue",
+      "routing_key": "auto.apply",
+      "arguments": {}
+    },
+    {
+      "source": "jobmatch.direct",
+      "vhost": "jobmatch",
+      "destination": "email.notifications",
+      "destination_type": "queue",
+      "routing_key": "email.notifications",
+      "arguments": {}
+    },
+    {
+      "source": "jobmatch.dlx",
+      "vhost": "jobmatch",
+      "destination": "resume.parsing.dlq",
+      "destination_type": "queue",
+      "routing_key": "resume.parsing.dlq",
+      "arguments": {}
+    },
+    {
+      "source": "jobmatch.dlx",
+      "vhost": "jobmatch",
+      "destination": "embedding.generation.dlq",
+      "destination_type": "queue",
+      "routing_key": "embedding.generation.dlq",
+      "arguments": {}
+    },
+    {
+      "source": "jobmatch.dlx",
+      "vhost": "jobmatch",
+      "destination": "job.matching.dlq",
+      "destination_type": "queue",
+      "routing_key": "job.matching.dlq",
+      "arguments": {}
+    },
+    {
+      "source": "jobmatch.dlx",
+      "vhost": "jobmatch",
+      "destination": "auto.apply.dlq",
+      "destination_type": "queue",
+      "routing_key": "auto.apply.dlq",
+      "arguments": {}
+    },
+    {
+      "source": "jobmatch.dlx",
+      "vhost": "jobmatch",
+      "destination": "email.notifications.dlq",
+      "destination_type": "queue",
+      "routing_key": "email.notifications.dlq",
+      "arguments": {}
+    }
+  ]
+}
